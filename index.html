@@ -439,13 +439,6 @@
             transform: translateY(-6px);
             box-shadow: 0 20px 50px rgba(0,0,0,0.4);
         }
-        .portfolio-item img {
-            width: 100%;
-            border-radius: 10px;
-            margin-bottom: 14px;
-            aspect-ratio: 16/10;
-            object-fit: cover;
-        }
         .portfolio-item h3 {
             font-size: 1.1rem;
             color: var(--gold);
@@ -471,6 +464,57 @@
         .visit-button:hover {
             transform: scale(1.05);
             box-shadow: 0 8px 20px rgba(245,166,35,0.35);
+        }
+
+        /* ---- Live thumbnail wrapper ---- */
+        .portfolio-item .thumb-wrap {
+            position: relative;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-bottom: 14px;
+            aspect-ratio: 16/10;
+            background: linear-gradient(135deg, #1a2049, #0a0e27);
+        }
+        .portfolio-item .thumb-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            margin: 0;
+            border-radius: 0;
+            transition: transform 0.4s ease;
+            display: block;
+        }
+        .portfolio-item:hover .thumb-wrap img {
+            transform: scale(1.06);
+        }
+        .live-badge {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            background: rgba(0,0,0,0.72);
+            color: #22c55e;
+            font-size: 0.68rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 999px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            backdrop-filter: blur(8px);
+            letter-spacing: 0.06em;
+            z-index: 2;
+        }
+        .live-badge::before {
+            content: "";
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+            animation: pulse 1.5s infinite;
+        }
+        @keyframes pulse {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(0.85); }
         }
 
         /* ============ CONTACT ============ */
@@ -638,6 +682,7 @@
             <span class="role-badge"><i class="fas fa-feather-alt"></i>Writer</span>
             <span class="role-badge"><i class="fas fa-film"></i>Director</span>
             <span class="role-badge"><i class="fas fa-video"></i>YouTuber</span>
+            <span class="role-badge"><i class="fas fa-graduation-cap"></i>B.Ed. Graduate</span>
         </div>
 
         <!-- English Button -->
@@ -683,13 +728,13 @@
             </p>
             <p>
                 As a web designer, I have created some professional website templates and manage my
-                educational website, <b>baburamphuyal.com.np</b>, which offers school management system (school related certificate desig), students notes, model questions,
-            quiz, computer lesson, and literary content for students and educators. Through this
+                educational website, <b>baburamphuyal.com.np</b>, which offers school management system (school related certificate design), students notes, model questions,
+                quiz, computer lesson, and literary content for students and educators. Through this
                 platform, I aim to provide structured, easy-to-access educational materials that support
                 both teaching and self-learning.
             </p>
             <p>
-                In addition, I run a YouTube channel called <b>"BRP Digital Institute" Where I produce tutorials in Social Studies subject related theory. & "Hamro Computer Guru"</b>, where I produce
+                In addition, I run a YouTube channel called <b>"BRP Digital Institute" Where I produce tutorials in Social Studies subject related theory. &amp; "Hamro Computer Guru"</b>, where I produce
                 tutorials in Nepali on MS Excel, computer basics, internet tools, and various digital
                 skills. My goal is to make technology education approachable and inclusive for everyone,
                 empowering learners to confidently navigate the digital world.
@@ -700,21 +745,21 @@
                 ages embrace digital tools while fostering creativity and critical thinking.
             </p>
 
-         <h3>Overall Experience</h3>
-          <ul class="exp-list">
-    <li>3+ years leading the <b>IT Department</b> in a school setting</li>
-    <li>3+ years teaching <b>Social Studies</b> as a subject teacher at secondary level</li>
-    <li>2 years in graphic / layout design at a printing press</li>
-    <li>Strong foundation in computer hardware and software</li>
-    <li>Proficiency in HTML, CSS, JavaScript, and responsive web design</li>
-    <li>Creating educational and technical content for web and YouTube</li>
-</ul>
+            <h3>Overall Experience</h3>
+            <ul class="exp-list">
+                <li>3+ years leading the <b>IT Department</b> in a school setting</li>
+                <li>3+ years teaching <b>Social Studies</b> as a subject teacher at secondary level</li>
+                <li>2 years in graphic / layout design at a printing press</li>
+                <li>Strong foundation in computer hardware and software</li>
+                <li>Proficiency in HTML, CSS, JavaScript, and responsive web design</li>
+                <li>Creating educational and technical content for web and YouTube</li>
+            </ul>
 
             <h3>Qualifications</h3>
             <div class="qual-grid">
                 <div class="qual-item">Bachelor's in Education</div>
-                <div class="qual-item">Writer &amp; Director</div>
                 <div class="qual-item">Certified Teacher</div>
+                <div class="qual-item">Writer &amp; Director</div>
                 <div class="qual-item">IT Professional</div>
                 <div class="qual-item">YouTuber</div>
             </div>
@@ -723,7 +768,7 @@
                 In addition to my technical work, I am actively involved in Nepali literature, focusing
                 on Ghazals, Poetry, and Novel writing. My works are often inspired by personal
                 experiences and are shared with emotional depth and lighthearted tones. I am currently
-                working on a book compiling my Ghazals & Novels.
+                working on a book compiling my Ghazals &amp; Novels.
             </p>
             <p>
                 I value discipline, integrity, and ethical conduct — especially in education — and
@@ -766,7 +811,7 @@
             </p>
             <p>
                 वेब डिजाइनरको रूपमा, मैले केही व्यावसायिक वेबसाइट टेम्पलेटहरू सिर्जना गरेको छु र
-                मेरो शैक्षिक वेबसाइट <b>baburamphuyal.com.np</b> सञ्चालन गर्दछु । जहाँ म विद्यार्थीका लागि नोट्स, तयारी प्रश्नपत्र, कम्प्युटर सबन्धित भिडियो सामग्री, 
+                मेरो शैक्षिक वेबसाइट <b>baburamphuyal.com.np</b> सञ्चालन गर्दछु । जहाँ म विद्यार्थीका लागि नोट्स, तयारी प्रश्नपत्र, कम्प्युटर सबन्धित भिडियो सामग्री,
                 शिक्षकहरूका लागि सहयोगी प्रश्नपत्र तथा सबै शिक्षाप्रेमीका महानुभावहरुका साहित्यिक
                 सामग्रीहरू उपलब्ध गराउँछु। यस प्लेटफर्म मार्फत, म शिक्षण र स्व-अध्ययनलाई सहज,
                 संरचित, र पहुँचयोग्य बनाउने लक्ष्य राख्छु।
@@ -787,7 +832,7 @@
                 प्रविधि र शिक्षासँगै, म नेपाली साहित्यमा पनि सक्रिय छु । विशेषगरी ग़ज़ल लेखन र
                 उपन्यास लेखनमा केन्द्रित। मेरा ग़ज़लहरू प्रेम, पीडा तथा प्रायः व्यक्तिगत अनुभवहरूबाट प्रेरित छन्,
                 जसलाई म भावुक र हल्का हास्यको शैलीमा समेत प्रस्तुत गर्दछु। हाल म आफ्ना ग़ज़लहरूको एक
-                संकलन पुस्तक तयार पार्ने प्रक्रियामा छु। साथ साथै उपन्यास समेय तयार गर्दै छु ।
+                संकलन पुस्तक तयार पार्ने प्रक्रियामा छु। साथ साथै उपन्यास समेत तयार गर्दै छु ।
             </p>
             <p>
                 म अनुशासन, इमानदारी र नैतिकतामा दृढ विश्वास राख्छु । विशेष गरी शिक्षाको क्षेत्रमा।
@@ -857,61 +902,111 @@
         <h2 class="section-title" style="margin-top:60px;">Website Templates</h2>
 
         <div class="portfolio">
+
             <div class="portfolio-item">
                 <h3>Nabin Phuyal</h3>
-                <img src="n.jpg" alt="Website 1">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fphuyalnabin.com.np?w=600&h=375"
+                         alt="Nabin Phuyal Website"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='n.jpg';">
+                </div>
                 <p>Official website from Nabin Phuyal</p>
                 <a class="visit-button" href="https://phuyalnabin.com.np" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Baburam Phuyal</h3>
-                <img src="1.JPG" alt="Website 2">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fbaburamphuyal.com.np?w=600&h=375"
+                         alt="Baburam Phuyal Website"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='1.JPG';">
+                </div>
                 <p>Official website from Brp Digital Institute</p>
                 <a class="visit-button" href="https://baburamphuyal.com.np" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Sahityik Section</h3>
-                <img src="2.JPG" alt="Website 3">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fsahitya.baburamphuyal.com.np?w=600&h=375"
+                         alt="Sahityik Section"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='2.JPG';">
+                </div>
                 <p>Literary site hosted by Brp Mailo Digital Institute</p>
                 <a class="visit-button" href="https://sahitya.baburamphuyal.com.np" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Educational Notes</h3>
-                <img src="3.JPG" alt="Website 4">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fschool.baburamphuyal.com.np%2Fstudent-note.html?w=600&h=375"
+                         alt="Educational Notes"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='3.JPG';">
+                </div>
                 <p>Notes for students created by Brp Digital Institute</p>
                 <a class="visit-button" href="https://school.baburamphuyal.com.np/student-note.html" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Quiz Section</h3>
-                <img src="4.JPG" alt="Website 5">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fquiz.baburamphuyal.com.np%2F?w=600&h=375"
+                         alt="Quiz Section"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='4.JPG';">
+                </div>
                 <p>General knowledge quiz portal hosted by Brp Digital Institute</p>
                 <a class="visit-button" href="https://quiz.baburamphuyal.com.np/" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Question Bank</h3>
-                <img src="5.JPG" alt="Website 6">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fschool.baburamphuyal.com.np%2Fteacher.html?w=600&h=375"
+                         alt="Question Bank"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='5.JPG';">
+                </div>
                 <p>About Question Bank with Brp Digital Institute</p>
                 <a class="visit-button" href="https://school.baburamphuyal.com.np/teacher.html" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Login Page</h3>
-                <img src="6.JPG" alt="Website 7">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fschool.baburamphuyal.com.np%2Flogin.html?w=600&h=375"
+                         alt="Login Page"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='6.JPG';">
+                </div>
                 <p>Secure login for users and admins from your school</p>
                 <a class="visit-button" href="https://school.baburamphuyal.com.np/login.html" target="_blank">Visit Site</a>
             </div>
 
             <div class="portfolio-item">
                 <h3>Computer Notes</h3>
-                <img src="7.JPG" alt="Website 8">
+                <div class="thumb-wrap">
+                    <span class="live-badge">LIVE</span>
+                    <img src="https://s0.wp.com/mshots/v1/https%3A%2F%2Fschool.baburamphuyal.com.np%2Fcomputer.html?w=600&h=375"
+                         alt="Computer Notes"
+                         loading="lazy"
+                         onerror="this.onerror=null;this.src='7.JPG';">
+                </div>
                 <p>Computer science study materials — course design by Brp Mailo Digital Institute</p>
                 <a class="visit-button" href="https://school.baburamphuyal.com.np/computer.html" target="_blank">Visit Site</a>
             </div>
+
         </div>
     </section>
 
